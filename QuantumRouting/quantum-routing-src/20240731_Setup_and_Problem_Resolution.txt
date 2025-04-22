@@ -1,0 +1,45 @@
+<Environment Setup>
+Aim: This file explains the configurations and problems of "quantum-routing-src" directory. 
+
+<Prerequisites>
+IDE environment: PyCharm 2023.2.1
+Interpreter: Python 3.10.0 (64 bits) on Win32 in C:\Program Files\Python310
+
+<Configurations>
+* open PyCharm -> new project -> type (write) C:\Users\limyu\PycharmProjects\quantum-routing
+* copy (press 'ctrl' button with selected files) into directory quantum-routing
+* open README.md file -> copy `pip install -r requirements.txt`
+* open main.py -> run as usual
+
+<Problem#1: import qiskit_aer gives 'DLL load failed while importing controller_wrappers'>
+* download the dependencies walker from GitHub
+https://github.com/lucasg/Dependencies
+* scroll down and click 'Download here'
+* extract the 'Dependencies_x64_Release.zip' file
+* goto the C:\Users\limyu\Downloads\Dependencies_x64_Release and click Dependencies.exe
+* Realize that below file was not existed
+VCOMP140.dll
+* after search, goto
+https://www.microsoft.com/ja-JP/download/details.aspx?id=48145
+* download English version of Visual Studio 2015 Visual C++
+* install the vc_redist.x64.exe (13.9 M)
+THEN goto PyCharm on the working directory
+* delete venv
+* setup the interpreter -> click 'Configure Python interpreter' and select 'Add local interpreter' -> check it is NEW -> OK
+* add the packages -> click 'Python packages' and add qiskit (1.1.1) and qiskit_aer (0.14.2)
+THEN
+* run normally
+
+* there is a problem in encoding, by opening up the 'config.py' 
+* change the line 2: config.read('config.ini') to config.read('config.ini', encoding='utf-8')
+
+Last updated by
+Yuto Lim
+1st August 2024 (Thursday) @ 11:54 am
+
+
+
+
+
+
+

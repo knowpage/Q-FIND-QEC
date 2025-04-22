@@ -1,0 +1,10 @@
+To run a program of Q-FIND
+
+# Open PyCharm
+# Open the project by setting the working directory
+C:\Users\limyu\OneDrive\デスクトップ\Quantum\Q-FIND\Fidelity-Guaranteed-Entanglement-Routing-main
+
+# Configure the PyCharm environment
+# Add Python interpreter
+C:\Users\limyu\AppData\Local\Programs\Python\Python310
+

@@ -1,0 +1,64 @@
+Python Environment Setup
+
+IDE environment Jetbrains, Pycharm (note: don't download the community version)
+
+Python 3.10
+
+
+Setting up the path for windows environment
+C:\Program Files\Python310
+
+Qiskit
+https://github.com/Qiskit/qiskit
+open the link "documentation" and see the video on YouTube about how to install qiskit
+
+To use pip command:
+Setting up the path for user variable 
+C:\Program Files\Python310
+C:\Program Files\Python310\Scripts
+
+pip install -U pip
+
+pip install qiskit
+
+Then,
+Aer is a high performance simulator for quantum circuits that includes noise models
+https://github.com/Qiskit/qiskit-aer
+
+pip install qiskit qiskit-aer
+
+
+%USERPROFILE%\AppData\Local\Microsoft\WindowsApps
+
+### PyCharm Import Error: Solving the 'matplotlib' Package Issue
+# This problem was solved on 20th September 2023 (Wed)
+
+> There are possible problems as follow:
+    PyCharm import error
+    ‘matplotlib’ is not a package
+    Python interpreter
+    ‘matplotlib’ installation
+  x Python version conflicts
+
+> I realized that the "python version conflicts" was the main problem:
+> note: during the problem, versions are
+Windows11, PyCharm 2023.2.1, Python 3.10.0, pip 23.2.1, matplotlib 3.7.0 > upgrade it to 3.8.0 was still not work
+> COMMAND: pip uninstall matplotlib
+> COMMAND: pip install matplotlib==3.7.0rc1
+After re-installing the matplotlib
+(WORK) Windows11, PyCharm 2023.2.1, Python 3.10.0, pip 23.2.1, matplotlib 3.7.0rc1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
