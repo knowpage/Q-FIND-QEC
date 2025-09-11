@@ -33,9 +33,18 @@ class Qfind:
         g = network
         # calculate ftable
         Pud().calftable(g)
+        ng_fidelity = Udtp().topoljbf(g)
+        # print(f'Check the table Q-LEAP with {fth} in fidelity has {len(ng_fidelity)} values: {ng_fidelity}\n')
         # delete borders
         Udtp().udtp(g, self.fth)
-        # SPF Searching
+        ng_fidelity = Udtp().topoljbf(g)
+        # print(f'Check the table Q-LEAP with {fth} in fidelity has {len(ng_fidelity)} values AFTER: {ng_fidelity}\n')
+        #SPF Searching
+        num_pud = 0
+        num_pud0 = 0
+        t_li = 0
+        n = 0
+        time_latency = 0
         while True:
             # topology converted to adjacency list
             ng = Udtp().topoljbf(g)
@@ -72,6 +81,7 @@ class Qfind:
                 # 计算该路径上所有资源的期望吞吐量
                 n = Etp().calpathsumth(g, li, d_li)
                 patht_li = n * t_li
+                # time_latency += calculate_total_time_for_route(li, dictnode)
                 timecal[0] += (time.time() - time_start)
                 if self.sumt + patht_li >= self.request:  # The path resource is sufficient to satisfy the request
                     for i in range(1, n + 1):
@@ -79,6 +89,7 @@ class Qfind:
                             self.th.append(i * t_li)
                             self.sumt = self.sumt + i * t_li
                             self.con.append(Etp().calactcon(d_li, i))
+                            #time_latency += calculate_total_time_for_route(li, dictnode)
                             break
                     break
 
@@ -88,13 +99,15 @@ class Qfind:
                     self.con.append(Etp().calactcon(d_li, n))
                 Udtp().udtppath(g, li, Etp().calactcon(d_li, n), self.fth)
                 itera += 1
-
             """else:
                 t_li=0
                 self.fi.append(0)"""
             # 更新路径容量
             # Udtp().udtppath(g,li,Etp().calactcon(d_li,n),self.fth)
         timecal[1] += (time.time() - time_start)
+        
+        # print("Calculate total latency in Q-LEAP case:")
+        # print(f"Final check in Q-LEAP case: has {li} route and {time_latency}ms")
         # actualpath,pathfi,pathd,pathth,countnz=Patharr().patharr(self.path,self.fi,self.d,self.th)
         return self.path, self.d, self.fi, self.con, self.th, self.sumt, times, num_pud, num_pud0, t_li, n, timecal
         # print('path=',self.path)

@@ -15,6 +15,7 @@ from routing.spfsearch import Spfsearch
 from routing.topology.network import Net
 from routing.topology.updatetopo import Udtp
 from routing.topology.vtopology import Vtopo
+import csv
 
 
 # fth is used as the independent variable, single sd
@@ -342,7 +343,8 @@ def run_qfind(
                 n_ex[j] += n
                 time_ori[j] += timecal[1]
                 time_new[j] += timecal[0]
-                num_hop[j] += len(con2[len(con2) - 1])
+                if len(con2) > 0:
+                    num_hop[j] += len(con2[-1])
                 # fth = x[j]
                 # fave=Pud().calfthave(fth,len(route)-1)
                 #
@@ -410,19 +412,68 @@ def run_qfind(
     if save_output:
         fp.close()
 
+    save_dir = ".\output\graph_fidelity\comparison-data"
     if show_plot:
-        plt.figure()
-        plt.plot(x, np.multiply(n_ex, [1 / count]), color='red', label='Q-FIND')
-        if enable_alg1:
-            plt.plot(x, stpalg1, color='green', label='Q-PATH')
-        if enable_Hspf:
-            plt.plot(x, stphspf, color='blue', label='HSPF')
-        plt.plot(x, stpalg2, color='black', label='Q-LEAP')
-        plt.title("Q-FIND performance comparison")
-        plt.xlabel('fth')
-        plt.ylabel('expect throughput')
-        plt.legend()
-        plt.show()
+        # Save data to CSV file
+        now = datetime.now()
+        date_str = now.strftime('%Y%m%d')  # YearMonthDay
+        time_str = now.strftime('%H%M%S')  # HourMinuteSecond
+        date_dir = os.path.join(save_dir, date_str)
+        os.makedirs(date_dir, exist_ok=True)
+        csv_filename = os.path.join(date_dir, f"performance_comparison_with_QEC_{time_str}.csv")
+        with open(csv_filename, mode='w', newline='') as csvfile:
+            writer = csv.writer(csvfile)
+            # Write header
+            header = ["fth", "Q-FIND_throughput", "Q-PATH_throughput", "HSPF_throughput", "Q-LEAP_throughput"]
+            writer.writerow(header)
+            # Write data rows
+            for i in range(len(x)):
+                row = [
+                    round(x[i], 2),
+                    n_ex[i],
+                    stpalg1[i] if enable_alg1 else "",
+                    stphspf[i] if enable_Hspf else "",
+                    stpalg2[i]
+                ]
+                writer.writerow(row)
+        print(f"CSV data saved to: {csv_filename}")
+
+        # plt.figure()
+        # plt.plot(x, np.multiply(n_ex, [1 / count]), color='red', label='Q-FIND')
+        # if enable_alg1:
+        #     plt.plot(x, stpalg1, color='green', label='Q-PATH')
+        # if enable_Hspf:
+        #     plt.plot(x, stphspf, color='blue', label='HSPF')
+        # plt.plot(x, stpalg2, color='black', label='Q-LEAP')
+        # plt.title("Q-FIND performance comparison")
+        # plt.xlabel('fth')
+        # plt.ylabel('expect throughput')
+        # plt.legend()
+        # # Save plot to specified path, create directory if not exists
+        # save_dir = ".\output\graph_fidelity\comparison-plot"
+        # os.makedirs(save_dir, exist_ok=True)
+        # save_path = os.path.join(save_dir, "performance_comparison_with_QEC.png")
+        # plt.savefig(save_path)
+        # print(f"Plot saved to: {save_path}")
+        # plt.show()
+        # plt.figure()
+        # plt.plot(x, np.multiply(n_ex, [1 / count]), color='red', label='Q-FIND')
+        # if enable_alg1:
+        #     plt.plot(x, stpalg1, color='green', label='Q-PATH')
+        # if enable_Hspf:
+        #     plt.plot(x, stphspf, color='blue', label='HSPF')
+        # plt.plot(x, stpalg2, color='black', label='Q-LEAP')
+        # plt.title("Q-FIND performance comparison")
+        # plt.xlabel('fth')
+        # plt.ylabel('expect throughput')
+        # plt.legend()
+        #     # Save plot to specified path, create directory if not exists
+        # save_dir = ".\output\graph_fidelity\comparison-plot"
+        # os.makedirs(save_dir, exist_ok=True)
+        # save_path = os.path.join(save_dir, "performance_comparison_with_QEC.png")
+        # plt.savefig(save_path)
+        # print(f"Plot saved to: {save_path}")
+        # plt.show()
 
     # sou1 = 9
     # des1 = 32
