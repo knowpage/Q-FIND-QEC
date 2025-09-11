@@ -252,15 +252,15 @@ def run_qfind(
         while len(route) != hops + 1:  # node num (hop number = node - 1)
             des = random.randint(0, len(g) - 1)
             route = Spfsearch().heapdijkstra(table, sou, des)
-        __print_debug('source=', sou, 'des=', des)
-        __print_debug(route)
+        #__print_debug('source=', sou, 'des=', des)
+        #__print_debug(route)
         fi_ori += Pathf()._pathf(g, route)
         tphspf = []
         yalg1 = []
         yalg2 = []
 
         for j in range(len(x)):
-            __print_debug("fidelity threshold: " + str(x[j]))
+            #__print_debug("fidelity threshold: " + str(x[j]))
             time_0 = time.time()
 
             if enable_Hspf == 1:
@@ -420,7 +420,7 @@ def run_qfind(
         time_str = now.strftime('%H%M%S')  # HourMinuteSecond
         date_dir = os.path.join(save_dir, date_str)
         os.makedirs(date_dir, exist_ok=True)
-        csv_filename = os.path.join(date_dir, f"performance_comparison_with_QEC_{time_str}.csv")
+        csv_filename = os.path.join(date_dir, f"performance_comparison_without_QEC_{time_str}.csv")
         with open(csv_filename, mode='w', newline='') as csvfile:
             writer = csv.writer(csvfile)
             # Write header

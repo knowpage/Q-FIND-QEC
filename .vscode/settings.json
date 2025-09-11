@@ -1,3 +1,6 @@
 {
-    "cmake.sourceDirectory": "C:/Users/Trangmeo/Downloads/Lab/Quantum/Code/q-find-upload/Q-FIND/qiskit-aer-main"
+    "cmake.sourceDirectory": "C:/Users/Trangmeo/Downloads/Lab/Quantum/Code/q-find-upload/Q-FIND/qiskit-aer-main",
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python-envs.pythonProjects": []
 }
